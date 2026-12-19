@@ -6,6 +6,8 @@
 </head><body><main><a class="logo" href="./">⚔ Blade &amp; Barrel</a><h1>Privacy</h1>
 <p>Blade &amp; Barrel does not ask you to create an account and does not collect your name, email or payment details.</p>
 <h2>What happens when you click a link</h2><p>When you click a product link, you go to the store's website (for example Amazon). The store may set cookies to know that you came from Blade &amp; Barrel, so it can pay us a commission. Their own privacy policy applies there.</p>
-<h2>Statistics</h2><p>We use Google Analytics to count visits and clicks on product links. Analytics cookies are only set if you click “Accept” on the cookie banner. To change your choice, clear this site's data in your browser.</p>
+<h2>Statistics</h2><p>We use Google Analytics to count visits and clicks on product links. In the European Union and French overseas territories, analytics cookies are only set if you click “Accept” on the cookie banner. Elsewhere, visits are counted by default.</p>
+<p><button id="optout" style="font:600 15px Inter,sans-serif;background:#16181B;color:#EFEBE3;border:0;border-radius:8px;padding:10px 16px;cursor:pointer">Turn off statistics for this browser</button> <span id="optmsg" style="color:#6E5A63"></span></p>
+<script>document.getElementById("optout").onclick=function(){try{localStorage.setItem("bb_consent","no");}catch(e){}document.getElementById("optmsg").textContent="Done. Your visits will no longer be counted.";};</script>
 <h2>Contact</h2><p>Questions: message us on Instagram.</p>
 <p style="margin-top:40px;font-size:14px;color:#6E5A63">Last updated: December 19, 2026</p></main></body></html>

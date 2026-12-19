@@ -142,7 +142,9 @@ footer nav{display:flex;gap:18px;font-weight:600;color:var(--ink);flex-wrap:wrap
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 var bbc=null;try{bbc=localStorage.getItem("bb_consent");}catch(e){}
-gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:bbc==='yes'?'granted':'denied'});
+var bbtz="";try{bbtz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";}catch(e){}
+window.BB_EU=/^(Europe\/|Atlantic\/(Canary|Azores|Madeira|Reykjavik)|America\/(Cayenne|Martinique|Guadeloupe|Marigot|St_Barthelemy|Miquelon)|Indian\/(Reunion|Mayotte))/.test(bbtz);
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:(bbc==='yes'||(!window.BB_EU&&bbc!=='no'))?'granted':'denied'});
 gtag('js',new Date());gtag('config','G-LCW1XHK1YS',{site_brand:/navalhaebarril/i.test(location.hostname)?'Navalha & Barril':'Blade & Barrel'});
 </script>
 </head>
@@ -497,7 +499,7 @@ init();
 <span id="ckt"></span>
 <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button id="ckn" style="background:transparent;color:#EFEBE3;border:1px solid #6b6b6b;border-radius:8px;padding:7px 14px;cursor:pointer"></button><button id="cky" style="background:#C08A3E;color:#16181B;border:0;border-radius:8px;padding:7px 14px;font-weight:600;cursor:pointer"></button></div></div>
 <script>
-(function(){var c=null;try{c=localStorage.getItem("bb_consent");}catch(e){} if(c)return;
+(function(){var c=null;try{c=localStorage.getItem("bb_consent");}catch(e){} if(c||!window.BB_EU)return;
 var l=((navigator.languages&&navigator.languages[0])||navigator.language||"en").slice(0,2).toLowerCase();
 if(/navalhaebarril/i.test(location.hostname))l="pt";
 var T={en:["We use cookies to count visits and improve the site.","Accept","Decline"],fr:["Nous utilisons des cookies pour compter les visites et améliorer le site.","Accepter","Refuser"],pt:["Usamos cookies para contar as visitas e melhorar o site.","Aceitar","Recusar"],es:["Usamos cookies para contar las visitas y mejorar el sitio.","Aceptar","Rechazar"]}[l]||null;
