@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blade &amp; Barrel | Fragrance, beard, hair &amp; skin finds for men</title>
+<meta name="description" content="Hand-picked men's fragrances, beard tools, hair styling and skincare. A one-line reason for every pick, and where to get it.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Blade & Barrel">
+<meta property="og:description" content="Fragrance, beard, hair & skin finds for men.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--coal:#16181B;--coal-2:#212429;--bone:#EFEBE3;--paper:#FAF8F4;--ink:#16181B;--ink-2:#5C6168;--brass:#C9A15A;--brass-d:#9C6B2E;--ox:#7A2E2A;--steel:#8A939B;--line:#DAD3C6;--r:14px}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bone);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.os{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.strip{background:#0D0E10;color:#CFC8BA;font-size:13px}
+.strip .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:8px;padding-bottom:8px}
+.strip a{color:var(--brass)}
+.langsel{background:transparent;color:var(--brass);border:1px solid #3A3E44;border-radius:6px;font:inherit;font-size:12px;padding:1px 4px;cursor:pointer}.langsel option{color:#16181B}
+header{background:var(--coal);color:var(--bone);border-bottom:1px solid #2C3036}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo b{font-family:Oswald,sans-serif;font-weight:700;font-size:28px;letter-spacing:.08em;text-transform:uppercase;line-height:1}
+.logo b i{font-style:normal;color:var(--brass)}
+.logo small{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--steel);margin-top:3px}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:var(--coal-2);border:1px solid #33373D;min-width:260px;color:var(--steel)}
+.search input{border:0;outline:0;background:transparent;font:inherit;font-size:15px;width:100%;color:var(--bone)}
+.pill{height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 18px;border-radius:999px;border:1.5px solid currentColor;text-decoration:none;font-weight:600;font-size:14px;background:transparent;letter-spacing:.02em}
+.pill.gold{background:var(--brass);border-color:var(--brass);color:var(--coal)}
+.pill:hover{opacity:.85}
+.hero{background:var(--coal);color:var(--bone);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(900px 420px at 85% 30%,rgba(201,161,90,.16),transparent 60%),repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 2px,transparent 2px 9px);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-top:64px;padding-bottom:72px}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);margin-bottom:18px}
+.kick:before{content:"";width:28px;height:2px;background:var(--brass)}
+.hero h1{font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(46px,6.4vw,92px);line-height:.95;letter-spacing:-.005em;margin:0 0 22px}
+.hero h1 em{font-style:normal;color:var(--brass)}
+.hero p{font-size:18px;color:#B9B3A7;max-width:520px;margin:0 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.depts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:38px;max-width:560px}
+.dept{background:var(--coal-2);border:1px solid #2F333A;border-radius:12px;padding:12px 10px;text-align:center;text-decoration:none;cursor:pointer;color:var(--bone)}
+.dept svg{display:block;margin:0 auto 6px}
+.dept span{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:14px}
+.dept:hover{border-color:var(--brass)}
+.feat{display:block;text-decoration:none;background:var(--paper);color:var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45);transform:rotate(1.5deg);max-width:420px;justify-self:end;width:100%}
+.feat .ph{position:relative;aspect-ratio:4/3}
+.feat .lbl{position:absolute;top:12px;left:12px;background:var(--ox);color:#fff;font-size:11px;font-weight:700;letter-spacing:.12em;padding:7px 12px;border-radius:999px;text-transform:uppercase;z-index:2}
+.feat .body{padding:18px 22px 22px;display:flex;flex-direction:column;gap:6px}
+.brand{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brass-d)}
+.feat h2{font-family:Oswald,sans-serif;font-weight:500;font-size:24px;line-height:1.15;margin:0;text-transform:uppercase}
+.feat .why{font-size:14px;color:var(--ink-2);margin:0}
+.go{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--ink)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(239,235,227,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:10px;align-items:center;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{height:38px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font-size:14px;font-weight:600;cursor:pointer}
+.chip small{opacity:.55;margin-left:5px;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--coal);color:var(--bone);border-color:var(--coal)}
+.chips.sub .chip{height:32px;font-size:13px;background:transparent}
+.chips.sub .chip[aria-pressed="true"]{background:var(--brass);border-color:var(--brass);color:var(--coal)}
+.sep{width:1px;height:26px;background:var(--line)}
+main{padding-top:28px;padding-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{display:flex;flex-direction:column;text-decoration:none;background:var(--paper);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(22,24,27,.12)}
+.card .ph{position:relative;aspect-ratio:1/1;background:#fff}
+.card .ph img,.feat .ph img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.card .cat{position:absolute;top:10px;left:10px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--bone);color:var(--coal);z-index:2}
+.card .badge{position:absolute;top:10px;right:10px;font-size:10px;font-weight:700;letter-spacing:.06em;padding:5px 9px;border-radius:999px;background:var(--brass);color:var(--coal);z-index:2}
+.card .info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-family:Oswald,sans-serif;font-weight:500;font-size:19px;line-height:1.2;margin:0;text-transform:uppercase;letter-spacing:.01em}
+.card .why{font-size:14px;color:var(--ink-2);margin:0}
+.card .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:2px}
+.card .tags span{font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--bone);border:1px solid var(--line)}
+.card .go{margin-top:auto;padding-top:10px}
+.tile{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;color:var(--bone)}
+.tile b{font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;font-size:30px;line-height:1;letter-spacing:.03em}
+.tile small{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.t-fragrance{background:radial-gradient(circle at 50% 30%,#3A2A20 0,#16181B 75%)}
+.t-skincare{background:radial-gradient(circle at 50% 30%,#2B3532 0,#16181B 75%)}
+.t-beard{background:radial-gradient(circle at 50% 30%,#3A2422 0,#16181B 75%)}
+.t-hair{background:radial-gradient(circle at 50% 30%,#262E3A 0,#16181B 75%)}
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--ink-2)}
+.more{text-align:center;padding:28px 0 8px}.more button{font:inherit;font-weight:600;font-size:15px;padding:13px 26px;border-radius:999px;border:1.5px solid var(--coal);background:transparent;cursor:pointer}.more button:hover{background:var(--coal);color:var(--bone)}.more p{margin:10px 0 0;font-size:13px;color:var(--ink-2)}
+.how{background:var(--coal);color:var(--bone);margin-top:56px}
+.how .wrap{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:32px;padding-top:56px;padding-bottom:56px;align-items:start}
+.how h2{font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;font-size:44px;line-height:1;margin:0}
+.how h2 em{font-style:normal;color:var(--brass)}
+.step b{display:block;font-size:18px;margin:8px 0 6px}
+.step span{color:#A9A398;font-size:15px}
+.step i{font-family:Oswald,sans-serif;font-style:normal;color:var(--brass);font-size:28px}
+.follow .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-top:44px;padding-bottom:44px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.follow h2{font-family:Oswald,sans-serif;font-weight:600;text-transform:uppercase;font-size:32px;margin:0}
+.follow .pill{color:var(--coal)}
+footer .wrap{padding-top:28px;padding-bottom:44px;display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;font-size:13px;color:var(--ink-2)}
+footer p{max-width:780px;margin:0}
+footer nav{display:flex;gap:18px;font-weight:600;color:var(--ink);flex-wrap:wrap}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:40px;padding-bottom:48px;gap:36px}
+  .feat{justify-self:center;transform:none}
+  .how .wrap{grid-template-columns:1fr 1fr}
+  .hide-m{display:none}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .logo b{font-size:23px}
+  .search{min-width:0;flex:1}
+  header .actions{width:100%}
+  .depts{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .card .info{padding:12px}
+  .card h3{font-size:15px}
+  .card .why{font-size:13px}
+  .tile b{font-size:20px}
+  .how .wrap{grid-template-columns:1fr}
+  .bar .wrap{flex-wrap:nowrap;overflow-x:auto}
+  .chips{flex-wrap:nowrap}
+  .chip{flex:none}
+  .sep{flex:none}
+}
+</style>
+</head>
+<body>
+<div class="strip">
+  <div class="wrap">
+    <span data-i="strip1">⚔ Grooming finds that are actually worth it, picked by people who work in grooming</span>
+    <span class="hide-m"><span data-i="strip2">We earn a small commission on purchases</span> · <a href="disclosure.html" data-i="disc">Disclosure</a></span>
+    <select id="lang" aria-label="Language" class="langsel"><option value="en">EN</option><option value="fr">FR</option><option value="pt">PT</option><option value="es">ES</option></select>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Home">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#212429"/><path d="M14 40 L44 12 L50 18 L22 46 Z" fill="#C9A15A"/><path d="M22 46 L16 52 L12 48 L18 42 Z" fill="#EFEBE3"/><circle cx="46" cy="46" r="8" fill="none" stroke="#C9A15A" stroke-width="4"/></svg>
+      <div><b id="brandName">Blade <i>&amp;</i> Barrel</b><small data-i="tag">Fragrance · Beard · Hair · Skin</small></div>
+    </a>
+    <div class="actions">
+      <label class="search">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <span class="sr">Search products</span>
+        <input id="q" type="search" placeholder="Search: cologne, trimmer, pomade…" autocomplete="off">
+      </label>
+      <a class="pill" id="igBtn" href="#" target="_blank" rel="noopener" hidden>Instagram</a>
+      <a class="pill gold" id="ytBtn" href="#" target="_blank" rel="noopener" hidden>YouTube</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kick" data-i="kick">Men's grooming, sorted</span>
+      <h1 data-ih="h1">Smell sharp.<br><em>Look sharper.</em></h1>
+      <p data-i="heroP">Fragrances, beard tools, hair styling and skincare we'd actually recommend to a friend. One line on why each one is worth it. No hype, no 10-step routines.</p>
+      <div class="cta">
+        <a class="pill gold" href="#finds" data-i="browse">Browse the finds</a>
+        <a class="pill" href="#how" data-i="howBtn">How we pick</a>
+      </div>
+      <div class="depts" id="depts"></div>
+    </div>
+    <a class="feat" id="feat" href="#" target="_blank" rel="noopener sponsored nofollow" hidden>
+      <div class="ph"><img id="featImg" src="" alt="" hidden><span class="lbl" data-i="featLbl">Pick of the week</span></div>
+      <div class="body">
+        <span class="brand" id="featBrand"></span>
+        <h2 id="featTitle"></h2>
+        <p class="why" id="featWhy"></p>
+        <span class="go" id="featGo"></span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<div class="bar" id="finds">
+  <div class="wrap">
+    <div class="chips" role="group" aria-label="Filter by category" id="cats"></div>
+    <span class="sep" aria-hidden="true"></span>
+    <div class="chips sub" role="group" aria-label="Filter by need" id="concerns"></div>
+    <span class="sep" aria-hidden="true" id="storeSep"></span>
+    <div class="chips sub" role="group" aria-label="Filter by store" id="stores"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="grid" id="grid" aria-live="polite"></div>
+  <div class="more"><button type="button" id="moreBtn" hidden data-i="more">Show more finds</button><p id="countTxt"></p></div>
+</main>
+
+<section class="how" id="how" aria-labelledby="howT">
+  <div class="wrap">
+    <h2 id="howT" data-ih="howT">How we <em>pick</em></h2>
+    <div class="step"><i>01</i><b data-i="s1b">Worth the money</b><span data-i="s1s">Budget heroes and designer icons, but only if they earn their price.</span></div>
+    <div class="step"><i>02</i><b data-i="s2b">Proven by real buyers</b><span data-i="s2s">Only products with a long track record of good reviews make the list.</span></div>
+    <div class="step"><i>03</i><b data-i="s3b">You buy from the store</b><span data-i="s3s">Same price, same shipping, same returns. Our links never cost you extra.</span></div>
+  </div>
+</section>
+
+<section class="follow" id="followSec">
+  <div class="wrap">
+    <h2 data-i="followH">New finds every day on our socials.</h2>
+    <div class="actions">
+      <a class="pill" id="igBtn2" href="#" target="_blank" rel="noopener" data-i="igFollow" hidden>Follow on Instagram</a>
+      <a class="pill" id="ytBtn2" href="#" target="_blank" rel="noopener" data-i="ytSub" hidden>Subscribe on YouTube</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><span data-i="foot">Blade &amp; Barrel contains affiliate links: if you buy through them, we may earn a commission at no extra cost to you. As an Amazon Associate we earn from qualifying purchases. Prices and availability are shown on the store's site and can change. This site does not give medical advice; patch-test new products and see a doctor for skin or scalp conditions.</span> © <span id="yr"></span> <span class="bn">Blade &amp; Barrel</span></p>
+    <nav aria-label="Site"><a href="disclosure.html" data-i="discL">Affiliate disclosure</a><a href="privacy.html" data-i="priv">Privacy</a></nav>
+  </div>
+</footer>
+
+<script>
+// ===== Settings =====
+// Same catalog for both domains: the Brazilian site (navalhaebarril.com.br) reads it from the main site.
+const MAIN_SITE = "https://thebladeandbarrel.com/";
+const IS_BR_SITE = /navalhaebarril/i.test(location.hostname);
+const CONFIG = {
+  dataUrl: IS_BR_SITE ? MAIN_SITE + "products.json" : "products.json",
+  instagram: "",   // e.g. https://www.instagram.com/thebladeandbarrel/
+  youtube: ""      // e.g. https://www.youtube.com/@thebladeandbarrel
+};
+const CATS = [
+  {id:"all", name:"All"}, {id:"fragrance", name:"Fragrance"}, {id:"beard", name:"Beard & Shave"},
+  {id:"hair", name:"Hair"}, {id:"skincare", name:"Skin"}
+];
+const CONCERNS = [
+  {id:"arabian", name:"Arabian scents"}, {id:"longlasting", name:"Long-lasting"}, {id:"oily", name:"Oily skin"},
+  {id:"dry", name:"Dry skin / beard"}, {id:"sensitive", name:"Sensitive / razor burn"}, {id:"curly", name:"Curly hair"}, {id:"budget", name:"Under $25"}
+];
+const ICON = {
+  fragrance:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A15A" stroke-width="1.6"><rect x="6" y="9" width="12" height="12" rx="2"/><path d="M9 9V6h6v3M10 3h4v3h-4z"/></svg>',
+  beard:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A15A" stroke-width="1.6"><path d="M4 18L17 5l2 2L6 20z"/><path d="M6 20l-2 2M15 7l2 2"/></svg>',
+  hair:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A15A" stroke-width="1.6"><rect x="3" y="9" width="18" height="5" rx="1"/><path d="M6 14v5M9 14v5M12 14v5M15 14v5M18 14v5"/></svg>',
+  skincare:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A15A" stroke-width="1.6"><path d="M8 8h8v12a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z"/><path d="M10 8V5h4v3M12 2v3"/></svg>'
+};
+
+let all = [], tag = "", cat = "all", store = "all", shown = 48, data = {};
+const PAGE = 48;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safe = u => /^https:\/\//i.test(u || "") ? u : "#";
+const safeImg = u => /^https:\/\//i.test(u || "") || /^[a-z0-9][a-z0-9._-]*\.(jpg|jpeg|png|webp)$/i.test(u || "") ? u : "";
+const catName = id => ((L().cats||{})[id]) || (CATS.find(c => c.id === id) || {name:id}).name;
+const tagName = id => ((L().tags||{})[id]) || (CONCERNS.find(c => c.id === id) || {name:id}).name;
+
+// Visitor country, guessed from the device's time zone and language (no tracking, no IP lookup).
+const COUNTRY = (() => {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    const lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+    if (/^America\/(Cayenne)$/.test(tz)) return "GF";
+    if (/^(Europe\/Paris|Indian\/Reunion|America\/(Martinique|Guadeloupe))$/.test(tz)) return "FR";
+    if (/^America\/(Sao_Paulo|Belem|Fortaleza|Recife|Bahia|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Araguaina|Maceio|Santarem|Noronha)$/.test(tz)) return "BR";
+    if (/^Europe\/London$/.test(tz)) return "GB";
+    if (/^Europe\/(Berlin)$/.test(tz)) return "DE";
+    if (/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Indiana|Boise)|^Pacific\/Honolulu$/.test(tz)) return "US";
+    const m = lang.match(/-([A-Z]{2})$/i); return m ? m[1].toUpperCase() : "US";
+  } catch(e){ return "US"; }
+})();
+// ===== Languages =====
+const I18N = {
+ fr:{strip1:"⚔ Des trouvailles grooming qui valent vraiment le coup, choisies par des pros du soin",strip2:"Nous touchons une petite commission sur les achats",disc:"Transparence",search:"Rechercher : parfum, tondeuse, cire…",
+  tag:"Parfums · Barbe · Cheveux · Peau",kick:"Le soin masculin, sans prise de tête",
+  h1:"Sentir bon.<br><em>Avoir de l'allure.</em>",heroP:"Parfums, barbe, coiffage et soins qu'on recommanderait vraiment à un pote, chacun avec une raison en une ligne. Pas de blabla, pas de routine en 10 étapes.",
+  browse:"Voir les trouvailles",howBtn:"Comment on choisit",featLbl:"Choix de la semaine",more:"Voir plus",howT:"Comment on <em>choisit</em>",
+  s1b:"Ça vaut son prix",s1s:"Petits prix malins et grands classiques, seulement s'ils méritent leur prix.",
+  s2b:"Validé par de vrais acheteurs",s2s:"Seuls les produits avec beaucoup de bons avis depuis longtemps sont retenus.",
+  s3b:"Vous achetez sur la boutique",s3s:"Même prix, même livraison, mêmes retours. Nos liens ne vous coûtent rien de plus.",
+  followH:"De nouvelles trouvailles chaque jour sur nos réseaux.",igFollow:"Suivre sur Instagram",ytSub:"S'abonner sur YouTube",
+  foot:"Blade & Barrel contient des liens affiliés : si vous achetez via ces liens, nous pouvons toucher une commission sans surcoût pour vous. En tant que Partenaire Amazon, nous réalisons un bénéfice sur les achats remplissant les conditions requises. Prix et disponibilité sont indiqués sur le site de la boutique et peuvent changer. Ce site ne donne pas d'avis médical ; testez les nouveaux produits et consultez un médecin pour toute affection de la peau ou du cuir chevelu.",
+  discL:"Liens affiliés",priv:"Confidentialité",
+  cats:{all:"Tout",fragrance:"Parfums",beard:"Barbe & rasage",hair:"Cheveux",skincare:"Peau"},
+  tags:{arabian:"Parfums arabes",longlasting:"Longue tenue",oily:"Peau grasse",dry:"Peau / barbe sèche",sensitive:"Sensible / feu du rasoir",curly:"Cheveux bouclés",budget:"Moins de 25 $"},
+  go:"Voir le prix sur",empty:"Aucune trouvaille ne correspond. Essayez un autre filtre ou une autre recherche.",count:(a,b)=>`${a} sur ${b} trouvailles affichées`,err:"Impossible de charger les produits pour le moment. Réessayez dans un instant.",
+  ae:(r,o)=>`Noté ${r}★${o?` sur ${o} commandes`:""} sur AliExpress. Une trouvaille petit prix, livrée partout dans le monde.`,
+  title:"Blade & Barrel | Parfums, barbe, cheveux et soins pour homme"},
+ pt:{strip1:"⚔ Achados masculinos que valem a pena, escolhidos por quem trabalha com cuidados",strip2:"Ganhamos uma pequena comissão nas compras",disc:"Transparência",search:"Buscar: perfume, máquina, pomada…",
+  tag:"Perfumes · Barba · Cabelo · Pele",kick:"Cuidados masculinos sem complicação",
+  h1:"Cheiro marcante.<br><em>Visual afiado.</em>",heroP:"Perfumes, barba, cabelo e skincare que a gente indicaria de verdade para um amigo, cada um com um motivo em uma linha. Sem enrolação, sem rotina de 10 passos.",
+  browse:"Ver os achados",howBtn:"Como escolhemos",featLbl:"Achado da semana",more:"Ver mais achados",howT:"Como <em>escolhemos</em>",
+  s1b:"Vale o preço",s1s:"Baratinhos espertos e clássicos de grife, só se valerem o que custam.",
+  s2b:"Aprovado por quem comprou",s2s:"Só entram produtos com muitas avaliações boas há bastante tempo.",
+  s3b:"Você compra na loja",s3s:"Mesmo preço, mesma entrega, mesmas trocas. Nossos links não custam nada a mais.",
+  followH:"Achados novos todo dia nas nossas redes.",igFollow:"Seguir no Instagram",ytSub:"Inscrever-se no YouTube",
+  foot:"O Navalha & Barril contém links de afiliados: se você comprar por eles, podemos ganhar uma comissão sem custo extra para você. Como Associado da Amazon, recebemos por compras qualificadas. Preços e disponibilidade aparecem no site da loja e podem mudar. Este site não dá orientação médica; teste produtos novos e procure um médico em caso de problemas de pele ou couro cabeludo.",
+  discL:"Divulgação de afiliados",priv:"Privacidade",
+  cats:{all:"Tudo",fragrance:"Perfumes",beard:"Barba",hair:"Cabelo",skincare:"Pele"},
+  tags:{arabian:"Perfumes árabes",longlasting:"Alta fixação",oily:"Pele oleosa",dry:"Pele / barba seca",sensitive:"Sensível / irritação",curly:"Cabelo cacheado",budget:"Até US$ 25"},
+  go:"Ver preço na",empty:"Nenhum achado com esse filtro. Tente outro filtro ou outra busca.",count:(a,b)=>`Mostrando ${a} de ${b} achados`,err:"Não foi possível carregar os produtos agora. Tente de novo em instantes.",
+  ae:(r,o)=>`Nota ${r}★${o?` com ${o} pedidos`:""} no AliExpress. Um achado barato que entrega no mundo todo.`,
+  title:"Navalha & Barril | Perfumes, barba, cabelo e pele para homens"},
+ es:{strip1:"⚔ Hallazgos de cuidado masculino que valen la pena, elegidos por profesionales",strip2:"Ganamos una pequeña comisión por las compras",disc:"Transparencia",search:"Buscar: colonia, recortadora, pomada…",
+  tag:"Perfumes · Barba · Pelo · Piel",kick:"Cuidado masculino sin complicaciones",
+  h1:"Huele bien.<br><em>Luce mejor.</em>",heroP:"Perfumes, barba, peinado y cuidado de la piel que de verdad recomendaríamos a un amigo, cada uno con una razón en una línea. Sin rodeos, sin rutinas de 10 pasos.",
+  browse:"Ver los hallazgos",howBtn:"Cómo elegimos",featLbl:"Elección de la semana",more:"Ver más",howT:"Cómo <em>elegimos</em>",
+  s1b:"Vale lo que cuesta",s1s:"Chollos y clásicos de diseñador, solo si merecen su precio.",
+  s2b:"Probado por compradores reales",s2s:"Solo entran productos con muchas buenas reseñas desde hace tiempo.",
+  s3b:"Compras en la tienda",s3s:"Mismo precio, mismo envío, mismas devoluciones. Nuestros enlaces no te cuestan nada extra.",
+  followH:"Hallazgos nuevos cada día en nuestras redes.",igFollow:"Seguir en Instagram",ytSub:"Suscribirse en YouTube",
+  foot:"Blade & Barrel contiene enlaces de afiliados: si compras a través de ellos, podemos recibir una comisión sin coste extra para ti. Como Afiliado de Amazon, obtenemos ingresos por las compras adscritas que cumplen los requisitos aplicables. Precios y disponibilidad se muestran en la tienda y pueden cambiar. Este sitio no da consejo médico; prueba los productos nuevos y consulta a un médico si tienes problemas de piel o cuero cabelludo.",
+  discL:"Divulgación de afiliados",priv:"Privacidad",
+  cats:{all:"Todo",fragrance:"Perfumes",beard:"Barba y afeitado",hair:"Pelo",skincare:"Piel"},
+  tags:{arabian:"Perfumes árabes",longlasting:"Larga duración",oily:"Piel grasa",dry:"Piel / barba seca",sensitive:"Sensible / irritación",curly:"Pelo rizado",budget:"Menos de 25 $"},
+  go:"Ver precio en",empty:"Ningún hallazgo coincide. Prueba otro filtro u otra búsqueda.",count:(a,b)=>`Mostrando ${a} de ${b} hallazgos`,err:"No se pudieron cargar los productos. Inténtalo de nuevo en un momento.",
+  ae:(r,o)=>`Valoración ${r}★${o?` con ${o} pedidos`:""} en AliExpress. Un hallazgo barato con envío a todo el mundo.`,
+  title:"Blade & Barrel | Perfumes, barba, pelo y piel para hombres"}
+};
+let LANG = (() => {
+  if (IS_BR_SITE) return "pt";
+  try { const s = localStorage.getItem("bb_lang"); if (s && (s === "en" || I18N[s])) return s; } catch(e){}
+  const l = ((navigator.languages && navigator.languages[0]) || navigator.language || "en").slice(0,2).toLowerCase();
+  if (I18N[l] || l === "en") return l;
+  return ({GF:"fr",FR:"fr",BR:"pt",ES:"es",MX:"es",AR:"es",CO:"es",CL:"es",PE:"es"})[COUNTRY] || "en";
+})();
+const L = () => I18N[LANG] || {};
+function applyLang(){
+  const t = L();
+  document.documentElement.lang = LANG;
+  document.querySelectorAll("[data-i]").forEach(e => { if (!e.dataset.en) e.dataset.en = e.textContent; e.textContent = t[e.dataset.i] || e.dataset.en; });
+  document.querySelectorAll("[data-ih]").forEach(e => { if (!e.dataset.en) e.dataset.en = e.innerHTML; e.innerHTML = t[e.dataset.ih] || e.dataset.en; });
+  const q = $("#q"); if (!q.dataset.en) q.dataset.en = q.placeholder; q.placeholder = t.search || q.dataset.en;
+  if (!document.body.dataset.title) document.body.dataset.title = document.title; document.title = t.title || document.body.dataset.title;
+  $("#lang").value = LANG;
+  const br = LANG === "pt";
+  $("#brandName").innerHTML = br ? "Navalha <i>&amp;</i> Barril" : "Blade <i>&amp;</i> Barrel";
+  document.querySelectorAll(".bn").forEach(e => e.textContent = br ? "Navalha & Barril" : "Blade & Barrel");
+  depts();
+}
+function whyText(p){
+  if (LANG === "en") return p.why;
+  if (p.why_i18n && p.why_i18n[LANG]) return p.why_i18n[LANG];
+  const m = /^([\d.]+)★ rating(?: from ([\d,]+\+?) orders)? on AliExpress\./.exec(p.why || "");
+  return m && L().ae ? L().ae(m[1], m[2]) : p.why;
+}
+// Which Amazon store serves each country. Guiana and other French overseas areas use amazon.fr.
+const AMZ = {US:"com", GF:"fr", FR:"fr", BR:"com.br", GB:"co.uk", DE:"de", CA:"ca", ES:"es", IT:"it", MX:"com.mx"};
+function amazonStore(){
+  const tld = AMZ[COUNTRY] || "com";
+  const tags = data.amazon_tags || {};
+  const t = (tld === "com" ? (tags.com || data.amazon_tag) : tags[tld]) || "";
+  return t ? {tld, tag:t} : {tld:"com", tag:(tags.com || data.amazon_tag || "")};
+}
+// Amazon products are shown only where the visitor has a local Amazon store with our tag (US, France + overseas, Brazil).
+const LOCAL_AMAZON = () => amazonStore().tld !== "com" || COUNTRY === "US";
+
+function link(p){
+  if ((p.store||"Amazon") === "Amazon" && amazonStore().tld !== "com"){
+    const {tld, tag:t} = amazonStore();
+    const q = p.search || (p.brand + " " + p.title);
+    return "https://www.amazon." + tld + "/s?k=" + encodeURIComponent(q) + "&tag=" + encodeURIComponent(t);
+  }
+  if (p.asin){
+    const t = (data.amazon_tag || "").trim();
+    return "https://www.amazon.com/dp/" + encodeURIComponent(p.asin) + "/" + (t ? "?tag=" + encodeURIComponent(t) : "");
+  }
+  if (p.search){
+    const t = (data.amazon_tag || "").trim();
+    return "https://www.amazon.com/s?k=" + encodeURIComponent(p.search) + (t ? "&tag=" + encodeURIComponent(t) : "");
+  }
+  return safe(p.url);
+}
+const goText = p => (L().go || "Check price on") + " " + esc(p.store || "Amazon") + ' <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+const tile = p => `<span class="tile t-${esc(p.category)}">${ICON[p.category] || ""}<b>${esc(p.brand)}</b><small>${esc(p.kind || "")}</small></span>`;
+
+function card(p){
+  const img = p.image ? `<img src="${esc(safeImg(p.image))}" alt="${esc(p.brand + " " + p.title)}" loading="lazy">` : tile(p);
+  const tags = (p.tags||[]).slice(0,3).map(t => `<span>${esc(tagName(t))}</span>`).join("");
+  return `<a class="card" href="${esc(link(p))}" target="_blank" rel="noopener sponsored nofollow" data-id="${esc(p.id)}" data-store="${esc(p.store||"Amazon")}" data-cat="${esc(p.category)}" data-where="grid">
+    <div class="ph">${img}<span class="cat">${esc(catName(p.category))}</span></div>
+    <div class="info">
+      <span class="brand">${esc(p.brand)}</span>
+      <h3>${esc(p.title)}</h3>
+      <p class="why">${esc(whyText(p))}</p>
+      ${tags ? `<div class="tags">${tags}</div>` : ""}
+      <span class="go">${goText(p)}</span>
+    </div></a>`;
+}
+
+function featured(){
+  const p = all.find(x => x.featured) || all[0];
+  if (!p){ $("#feat").hidden = true; return; }
+  const f = $("#feat"); f.hidden = false; f.href = link(p);
+  Object.assign(f.dataset, {id:p.id, store:p.store||"Amazon", cat:p.category, where:"featured"});
+  const ph = $("#feat .ph");
+  ph.querySelectorAll(".tile").forEach(x => x.remove());
+  if (p.image){ $("#featImg").hidden = false; $("#featImg").src = safeImg(p.image); $("#featImg").alt = p.brand + " " + p.title; }
+  else { $("#featImg").hidden = true; ph.insertAdjacentHTML("afterbegin", tile(p)); }
+  $("#featBrand").textContent = p.brand; $("#featTitle").textContent = p.title;
+  $("#featWhy").textContent = whyText(p); $("#featGo").innerHTML = goText(p);
+}
+
+function depts(){
+  $("#depts").innerHTML = CATS.filter(c => c.id !== "all").map(c => `<a class="dept" href="#finds" data-c="${c.id}">${ICON[c.id]}<span>${esc(catName(c.id))}</span></a>`).join("");
+  $("#depts").querySelectorAll(".dept").forEach(a => a.onclick = () => { cat = a.dataset.c; tag = ""; reset(); if (all.length){ chips(); render(); } });
+}
+
+function list(){
+  const q = $("#q").value.trim().toLowerCase();
+  return all.filter(p =>
+    (cat === "all" || p.category === cat) &&
+    (store === "all" || (p.store||"Amazon") === store) &&
+    (!tag || (p.tags||[]).includes(tag)) &&
+    (!q || [p.brand, p.title, p.kind, p.why, whyText(p), ...(p.tags||[])].join(" ").toLowerCase().includes(q)));
+}
+function render(){
+  const l = list();
+  $("#grid").innerHTML = l.length ? l.slice(0, shown).map(card).join("") : `<div class="empty">${esc(L().empty || "No finds match that yet. Try another filter or search.")}</div>`;
+  $("#moreBtn").hidden = l.length <= shown;
+  $("#countTxt").textContent = l.length ? (L().count ? L().count(Math.min(shown, l.length), l.length) : `Showing ${Math.min(shown, l.length)} of ${l.length} finds`) : "";
+}
+const reset = () => { shown = PAGE; };
+function chips(){
+  $("#cats").innerHTML = CATS.map(c => {
+    const n = c.id === "all" ? all.length : all.filter(p => p.category === c.id).length;
+    return (c.id === "all" || n) ? `<button class="chip" type="button" data-c="${c.id}" aria-pressed="${c.id===cat}">${esc(catName(c.id))}<small>${n}</small></button>` : "";
+  }).join("");
+  const pool = cat === "all" ? all : all.filter(p => p.category === cat);
+  $("#concerns").innerHTML = CONCERNS.filter(c => pool.some(p => (p.tags||[]).includes(c.id)))
+    .map(c => `<button class="chip" type="button" data-t="${c.id}" aria-pressed="${c.id===tag}">${esc(tagName(c.id))}</button>`).join("");
+  const stores = [...new Set(all.map(p => p.store || "Amazon"))];
+  $("#stores").innerHTML = stores.length > 1 ? stores.map(st => `<button class="chip" type="button" data-s="${esc(st)}" aria-pressed="${st===store}">${esc(st)}</button>`).join("") : "";
+  $("#storeSep").hidden = stores.length <= 1;
+  $("#cats").querySelectorAll(".chip").forEach(b => b.onclick = () => { cat = b.dataset.c; tag = ""; reset(); chips(); render(); });
+  $("#concerns").querySelectorAll(".chip").forEach(b => b.onclick = () => { tag = tag === b.dataset.t ? "" : b.dataset.t; reset(); chips(); render(); });
+  $("#stores").querySelectorAll(".chip").forEach(b => b.onclick = () => { store = store === b.dataset.s ? "all" : b.dataset.s; reset(); chips(); render(); });
+}
+
+async function init(){
+  $("#yr").textContent = new Date().getFullYear();
+  applyLang();
+  $("#lang").onchange = e => { LANG = e.target.value; try { localStorage.setItem("bb_lang", LANG); } catch(_){} applyLang(); if (all.length){ featured(); chips(); render(); } };
+  const social = [["#igBtn","#igBtn2",CONFIG.instagram],["#ytBtn","#ytBtn2",CONFIG.youtube]];
+  social.forEach(([a,b,u]) => { if (u){ [a,b].forEach(s => { $(s).href = u; $(s).hidden = false; }); } });
+  if (!CONFIG.instagram && !CONFIG.youtube) $("#followSec").hidden = true;
+  try {
+    const r = await fetch(CONFIG.dataUrl + "?v=" + Date.now(), {cache:"no-store"});
+    data = await r.json();
+    const base = CONFIG.dataUrl.replace(/[^/]*$/, "");
+    for (const extra of (data.extra_files || [])) {
+      try { const x = await (await fetch(base + extra + "?v=" + Date.now(), {cache:"no-store"})).json(); data.products = (data.products || []).concat(x.products || []); } catch(e){}
+    }
+    // Outside our Amazon countries, show the other stores first; Amazon.com stays as a fallback when nothing else is there.
+    const hasOther = (data.products || []).some(p => (p.store||"Amazon") !== "Amazon" && !p.hidden);
+    const amzFirst = LOCAL_AMAZON() || !hasOther;
+    const w = p => ((p.store||"Amazon")==="Amazon") === amzFirst ? 0 : 1;
+    all = (data.products || []).filter(p => !p.hidden && (amzFirst || (p.store||"Amazon") !== "Amazon")).sort((a,b) => w(a) - w(b) || (b.rank||0) - (a.rank||0) || new Date(b.added) - new Date(a.added));
+  } catch(e){
+    $("#grid").innerHTML = `<div class="empty">${esc(L().err || "We couldn't load the finds right now. Please try again in a moment.")}</div>`;
+    return;
+  }
+  featured(); chips(); render();
+  $("#q").addEventListener("input", () => { reset(); render(); });
+  $("#moreBtn").onclick = () => { shown += PAGE; render(); };
+}
+init();
+</script>
+</body>
+</html>
