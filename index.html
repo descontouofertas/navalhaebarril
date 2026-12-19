@@ -179,7 +179,7 @@ footer nav{display:flex;gap:18px;font-weight:600;color:var(--ink);flex-wrap:wrap
       <div class="depts" id="depts"></div>
     </div>
     <div class="heroArt">
-    <img class="who" src="https://thebladeandbarrel.com/hero-barber.jpg" width="900" height="1125" alt="Blade &amp; Barrel barber in the shop" data-ia="heroAlt">
+    <img class="who" src="" id="heroImg" width="900" height="1125" alt="Blade &amp; Barrel barber in the shop" data-ia="heroAlt">
     <a class="feat" id="feat" href="#" target="_blank" rel="noopener sponsored nofollow" hidden>
       <div class="ph"><img id="featImg" src="" alt="" hidden><span class="lbl" data-i="featLbl">Pick of the week</span></div>
       <div class="body">
@@ -339,6 +339,7 @@ let LANG = (() => {
   return ({GF:"fr",FR:"fr",BE:"fr",LU:"fr",MC:"fr",BR:"pt",PT:"pt",ES:"es",MX:"es",AR:"es",CO:"es",CL:"es",PE:"es"})[COUNTRY] || "en";
 })();
 const L = () => I18N[LANG] || {};
+const heroEl = document.getElementById("heroImg"); if (heroEl) heroEl.src = IS_BR_SITE ? MAIN_SITE + "hero-br.jpg" : "hero-intl.jpg";
 function applyLang(){
   const t = L();
   document.documentElement.lang = LANG;
@@ -348,7 +349,8 @@ function applyLang(){
   const q = $("#q"); if (!q.dataset.en) q.dataset.en = q.placeholder; q.placeholder = t.search || q.dataset.en;
   if (!document.body.dataset.title) document.body.dataset.title = document.title; document.title = t.title || document.body.dataset.title;
   $("#lang").value = LANG;
-  const br = LANG === "pt";
+  const br = IS_BR_SITE;
+  if (!br) { const fix = e => { if (e.nodeType === 3 && e.nodeValue.includes("Navalha & Barril")) e.nodeValue = e.nodeValue.replace(/Navalha & Barril/g, "Blade & Barrel"); else e.childNodes && e.childNodes.forEach(fix); }; fix(document.body); document.title = document.title.replace(/Navalha & Barril/g, "Blade & Barrel"); document.querySelectorAll("[data-ia]").forEach(e => e.alt = e.alt.replace(/Navalha & Barril/g, "Blade & Barrel")); }
   $("#brandName").innerHTML = br ? "Navalha <i>&amp;</i> Barril" : "Blade <i>&amp;</i> Barrel";
   document.querySelectorAll(".bn").forEach(e => e.textContent = br ? "Navalha & Barril" : "Blade & Barrel");
   depts();
