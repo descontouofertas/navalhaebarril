@@ -252,7 +252,7 @@ const PAGE = 48;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safe = u => /^https:\/\//i.test(u || "") ? u : "#";
-const safeImg = u => /^https:\/\//i.test(u || "") || /^[a-z0-9][a-z0-9._-]*\.(jpg|jpeg|png|webp)$/i.test(u || "") ? u : "";
+const safeImg = u => /^https:\/\//i.test(u || "") ? u : /^[a-z0-9][a-z0-9._-]*\.(jpg|jpeg|png|webp)$/i.test(u || "") ? (IS_BR_SITE ? MAIN_SITE + u : u) : "";
 const catName = id => ((L().cats||{})[id]) || (CATS.find(c => c.id === id) || {name:id}).name;
 const tagName = id => ((L().tags||{})[id]) || (CONCERNS.find(c => c.id === id) || {name:id}).name;
 
