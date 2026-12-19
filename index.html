@@ -264,8 +264,9 @@ const COUNTRY = (() => {
     if (/^America\/(Cayenne)$/.test(tz)) return "GF";
     if (/^(Europe\/Paris|Indian\/Reunion|America\/(Martinique|Guadeloupe))$/.test(tz)) return "FR";
     if (/^America\/(Sao_Paulo|Belem|Fortaleza|Recife|Bahia|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Araguaina|Maceio|Santarem|Noronha)$/.test(tz)) return "BR";
-    if (/^Europe\/London$/.test(tz)) return "GB";
-    if (/^Europe\/(Berlin)$/.test(tz)) return "DE";
+    const TZ = {"Europe/London":"GB","Europe/Dublin":"IE","Europe/Berlin":"DE","Europe/Vienna":"AT","Europe/Madrid":"ES","Atlantic/Canary":"ES","Europe/Lisbon":"PT","Atlantic/Azores":"PT","Atlantic/Madeira":"PT","Europe/Rome":"IT","Europe/Brussels":"BE","Europe/Luxembourg":"LU","Europe/Zurich":"CH","Europe/Monaco":"MC","Europe/Amsterdam":"NL","Europe/Warsaw":"PL","Europe/Stockholm":"SE","America/Toronto":"CA","America/Vancouver":"CA","America/Edmonton":"CA","America/Winnipeg":"CA","America/Halifax":"CA","America/Regina":"CA","America/St_Johns":"CA","America/Mexico_City":"MX","America/Monterrey":"MX","America/Cancun":"MX","America/Tijuana":"MX","America/Merida":"MX","America/Chihuahua":"MX","America/Hermosillo":"MX","America/Mazatlan":"MX"};
+    if (TZ[tz]) return TZ[tz];
+    if (/^Europe\//.test(tz)) return "EU";
     if (/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Indiana|Boise)|^Pacific\/Honolulu$/.test(tz)) return "US";
     const m = lang.match(/-([A-Z]{2})$/i); return m ? m[1].toUpperCase() : "US";
   } catch(e){ return "US"; }
@@ -323,7 +324,7 @@ let LANG = (() => {
   try { const s = localStorage.getItem("bb_lang"); if (s && (s === "en" || I18N[s])) return s; } catch(e){}
   const l = ((navigator.languages && navigator.languages[0]) || navigator.language || "en").slice(0,2).toLowerCase();
   if (I18N[l] || l === "en") return l;
-  return ({GF:"fr",FR:"fr",BR:"pt",ES:"es",MX:"es",AR:"es",CO:"es",CL:"es",PE:"es"})[COUNTRY] || "en";
+  return ({GF:"fr",FR:"fr",BE:"fr",LU:"fr",MC:"fr",BR:"pt",PT:"pt",ES:"es",MX:"es",AR:"es",CO:"es",CL:"es",PE:"es"})[COUNTRY] || "en";
 })();
 const L = () => I18N[LANG] || {};
 function applyLang(){
@@ -346,15 +347,18 @@ function whyText(p){
   return m && L().ae ? L().ae(m[1], m[2]) : p.why;
 }
 // Which Amazon store serves each country. Guiana and other French overseas areas use amazon.fr.
-const AMZ = {US:"com", GF:"fr", FR:"fr", BR:"com.br", GB:"co.uk", DE:"de", CA:"ca", ES:"es", IT:"it", MX:"com.mx"};
+const AMZ = {US:"com", GF:"fr", FR:"fr", BE:"fr", LU:"fr", CH:"fr", MC:"fr", BR:"com.br"};
+// Countries where the US Associates account earns through Amazon's global earnings: amazon.com links are
+// redirected by Amazon (OneLink) to the visitor's local store (or the nearest one) and the sale is credited.
+const GLOBAL_EARN = new Set(["CA","GB","IE","DE","AT","IT","ES","PT","NL","PL","SE","EU","DK","NO","FI","CZ","GR"]);
 function amazonStore(){
   const tld = AMZ[COUNTRY] || "com";
   const tags = data.amazon_tags || {};
   const t = (tld === "com" ? (tags.com || data.amazon_tag) : tags[tld]) || "";
   return t ? {tld, tag:t} : {tld:"com", tag:(tags.com || data.amazon_tag || "")};
 }
-// Amazon products are shown only where the visitor has a local Amazon store with our tag (US, France + overseas, Brazil).
-const LOCAL_AMAZON = () => amazonStore().tld !== "com" || COUNTRY === "US";
+// Amazon products are shown where we earn: our own tags (US, France + neighbours, Brazil) and the global-earnings countries.
+const LOCAL_AMAZON = () => amazonStore().tld !== "com" || COUNTRY === "US" || GLOBAL_EARN.has(COUNTRY);
 
 function link(p){
   if ((p.store||"Amazon") === "Amazon" && amazonStore().tld !== "com"){
