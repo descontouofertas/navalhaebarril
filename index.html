@@ -60,6 +60,12 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:2
 .feat h2{font-family:Oswald,sans-serif;font-weight:500;font-size:24px;line-height:1.15;margin:0;text-transform:uppercase}
 .feat .why{font-size:14px;color:var(--ink-2);margin:0}
 .go{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--ink)}
+.heroArt{position:relative;justify-self:end;width:100%;max-width:460px}
+.heroArt .who{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.45);border:1px solid #2F333A}
+.heroArt .feat{position:absolute;left:-56px;bottom:-34px;max-width:290px;transform:rotate(-2deg)}
+.heroArt .feat .ph{aspect-ratio:16/10}
+.heroArt .feat h2{font-size:19px}
+.heroArt .feat .why{font-size:13px}
 .bar{position:sticky;top:0;z-index:5;background:rgba(239,235,227,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .bar .wrap{display:flex;gap:10px;align-items:center;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
@@ -108,6 +114,9 @@ footer nav{display:flex;gap:18px;font-weight:600;color:var(--ink);flex-wrap:wrap
 @media (max-width:900px){
   .hero .wrap{grid-template-columns:1fr;padding-top:40px;padding-bottom:48px;gap:36px}
   .feat{justify-self:center;transform:none}
+  .heroArt{justify-self:center}
+  .heroArt .who{aspect-ratio:1/1;object-position:50% 12%}
+  .heroArt .feat{position:relative;left:auto;bottom:auto;margin:-70px auto 0;max-width:340px;transform:none}
   .how .wrap{grid-template-columns:1fr 1fr}
   .hide-m{display:none}
 }
@@ -169,6 +178,8 @@ footer nav{display:flex;gap:18px;font-weight:600;color:var(--ink);flex-wrap:wrap
       </div>
       <div class="depts" id="depts"></div>
     </div>
+    <div class="heroArt">
+    <img class="who" src="https://thebladeandbarrel.com/hero-barber.jpg" width="900" height="1125" alt="Blade &amp; Barrel barber in the shop" data-ia="heroAlt">
     <a class="feat" id="feat" href="#" target="_blank" rel="noopener sponsored nofollow" hidden>
       <div class="ph"><img id="featImg" src="" alt="" hidden><span class="lbl" data-i="featLbl">Pick of the week</span></div>
       <div class="body">
@@ -178,6 +189,7 @@ footer nav{display:flex;gap:18px;font-weight:600;color:var(--ink);flex-wrap:wrap
         <span class="go" id="featGo"></span>
       </div>
     </a>
+    </div>
   </div>
 </section>
 
@@ -275,7 +287,7 @@ const COUNTRY = (() => {
 const I18N = {
  fr:{strip1:"⚔ Des trouvailles grooming qui valent vraiment le coup, choisies par des pros du soin",strip2:"Nous touchons une petite commission sur les achats",disc:"Transparence",search:"Rechercher : parfum, tondeuse, cire…",
   tag:"Parfums · Barbe · Cheveux · Peau",kick:"Le soin masculin, sans prise de tête",
-  h1:"Sentir bon.<br><em>Avoir de l'allure.</em>",heroP:"Parfums, barbe, coiffage et soins qu'on recommanderait vraiment à un pote, chacun avec une raison en une ligne. Pas de blabla, pas de routine en 10 étapes.",
+  heroAlt:"Barbier Blade & Barrel dans le salon",h1:"Sentir bon.<br><em>Avoir de l'allure.</em>",heroP:"Parfums, barbe, coiffage et soins qu'on recommanderait vraiment à un pote, chacun avec une raison en une ligne. Pas de blabla, pas de routine en 10 étapes.",
   browse:"Voir les trouvailles",howBtn:"Comment on choisit",featLbl:"Choix de la semaine",more:"Voir plus",howT:"Comment on <em>choisit</em>",
   s1b:"Ça vaut son prix",s1s:"Petits prix malins et grands classiques, seulement s'ils méritent leur prix.",
   s2b:"Validé par de vrais acheteurs",s2s:"Seuls les produits avec beaucoup de bons avis depuis longtemps sont retenus.",
@@ -290,7 +302,7 @@ const I18N = {
   title:"Blade & Barrel | Parfums, barbe, cheveux et soins pour homme"},
  pt:{strip1:"⚔ Achados masculinos que valem a pena, escolhidos por quem trabalha com cuidados",strip2:"Ganhamos uma pequena comissão nas compras",disc:"Transparência",search:"Buscar: perfume, máquina, pomada…",
   tag:"Perfumes · Barba · Cabelo · Pele",kick:"Cuidados masculinos sem complicação",
-  h1:"Cheiro marcante.<br><em>Visual afiado.</em>",heroP:"Perfumes, barba, cabelo e skincare que a gente indicaria de verdade para um amigo, cada um com um motivo em uma linha. Sem enrolação, sem rotina de 10 passos.",
+  heroAlt:"Barbeiro da Navalha & Barril na barbearia",h1:"Cheiro marcante.<br><em>Visual afiado.</em>",heroP:"Perfumes, barba, cabelo e skincare que a gente indicaria de verdade para um amigo, cada um com um motivo em uma linha. Sem enrolação, sem rotina de 10 passos.",
   browse:"Ver os achados",howBtn:"Como escolhemos",featLbl:"Achado da semana",more:"Ver mais achados",howT:"Como <em>escolhemos</em>",
   s1b:"Vale o preço",s1s:"Baratinhos espertos e clássicos de grife, só se valerem o que custam.",
   s2b:"Aprovado por quem comprou",s2s:"Só entram produtos com muitas avaliações boas há bastante tempo.",
@@ -305,7 +317,7 @@ const I18N = {
   title:"Navalha & Barril | Perfumes, barba, cabelo e pele para homens"},
  es:{strip1:"⚔ Hallazgos de cuidado masculino que valen la pena, elegidos por profesionales",strip2:"Ganamos una pequeña comisión por las compras",disc:"Transparencia",search:"Buscar: colonia, recortadora, pomada…",
   tag:"Perfumes · Barba · Pelo · Piel",kick:"Cuidado masculino sin complicaciones",
-  h1:"Huele bien.<br><em>Luce mejor.</em>",heroP:"Perfumes, barba, peinado y cuidado de la piel que de verdad recomendaríamos a un amigo, cada uno con una razón en una línea. Sin rodeos, sin rutinas de 10 pasos.",
+  heroAlt:"Barbero de Blade & Barrel en la barbería",h1:"Huele bien.<br><em>Luce mejor.</em>",heroP:"Perfumes, barba, peinado y cuidado de la piel que de verdad recomendaríamos a un amigo, cada uno con una razón en una línea. Sin rodeos, sin rutinas de 10 pasos.",
   browse:"Ver los hallazgos",howBtn:"Cómo elegimos",featLbl:"Elección de la semana",more:"Ver más",howT:"Cómo <em>elegimos</em>",
   s1b:"Vale lo que cuesta",s1s:"Chollos y clásicos de diseñador, solo si merecen su precio.",
   s2b:"Probado por compradores reales",s2s:"Solo entran productos con muchas buenas reseñas desde hace tiempo.",
@@ -331,6 +343,7 @@ function applyLang(){
   const t = L();
   document.documentElement.lang = LANG;
   document.querySelectorAll("[data-i]").forEach(e => { if (!e.dataset.en) e.dataset.en = e.textContent; e.textContent = t[e.dataset.i] || e.dataset.en; });
+  document.querySelectorAll("[data-ia]").forEach(e => { if (!e.dataset.en) e.dataset.en = e.alt; e.alt = t[e.dataset.ia] || e.dataset.en; });
   document.querySelectorAll("[data-ih]").forEach(e => { if (!e.dataset.en) e.dataset.en = e.innerHTML; e.innerHTML = t[e.dataset.ih] || e.dataset.en; });
   const q = $("#q"); if (!q.dataset.en) q.dataset.en = q.placeholder; q.placeholder = t.search || q.dataset.en;
   if (!document.body.dataset.title) document.body.dataset.title = document.title; document.title = t.title || document.body.dataset.title;
