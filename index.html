@@ -509,5 +509,10 @@ document.getElementById("cky").textContent=T[1];document.getElementById("ckn").t
 function set(v){try{localStorage.setItem("bb_consent",v);}catch(e){} if(v==="yes")gtag('consent','update',{analytics_storage:'granted'}); b.style.display="none";}
 document.getElementById("cky").onclick=function(){set("yes")};document.getElementById("ckn").onclick=function(){set("no")};})();
 </script>
+<script>
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-store]");if(!a||!window.gtag)return;
+var t=(a.querySelector("h3,.t,.title,strong")||{}).textContent||a.dataset.id||"";
+gtag("event","affiliate_click",{store:a.dataset.store||"",product_id:a.dataset.id||"",product_name:t.trim().slice(0,100),category:a.dataset.cat||"",placement:a.dataset.where||"",link_domain:(a.hostname||"").replace(/^www\./,""),site_brand:/navalhaebarril/i.test(location.hostname)?"Navalha & Barril":"Blade & Barrel",transport_type:"beacon"});},true);
+</script>
 </body>
 </html>
